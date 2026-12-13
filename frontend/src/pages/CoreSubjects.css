@@ -1,0 +1,256 @@
+.core-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.core-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.core-sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.core-error {
+  color: #f87171;
+}
+
+.core-top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.core-card {
+  background: var(--card);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 14px;
+  padding: 18px;
+  transition: all 0.25s;
+}
+
+.core-sub-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.core-sub-card:hover {
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.4);
+}
+
+.core-sub-card.active {
+  border-color: #7c3aed;
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.5);
+}
+
+.core-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.core-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  border-radius: 10px;
+}
+
+.core-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.core-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+
+.core-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.core-h3 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.core-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.core-topic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.core-topic:hover {
+  border-color: #7c3aed;
+}
+
+.core-topic.done {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.07);
+}
+
+.core-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10b981;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.core-box.checked {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.core-topic-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.core-topic.done .core-topic-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.core-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.core-q-head .core-h3 {
+  margin-bottom: 0;
+}
+
+.core-reset {
+  padding: 5px 14px;
+  font-size: 0.78rem;
+}
+
+.core-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.core-q-text {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.core-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.core-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.83rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.core-option:hover:not(:disabled) {
+  border-color: #7c3aed;
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+}
+
+.core-option:disabled {
+  cursor: default;
+}
+
+.core-option.right {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.core-option.wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.core-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(124, 58, 237, 0.3);
+  flex-shrink: 0;
+}
+
+.core-result {
+  margin-top: 10px;
+  font-size: 0.8rem;
+}
+
+.core-result.ok {
+  color: #34d399;
+}
+
+.core-result.bad {
+  color: #f87171;
+}
+
+@media (max-width: 1100px) {
+  .core-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .core-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .core-top,
+  .core-options {
+    grid-template-columns: 1fr;
+  }
+}

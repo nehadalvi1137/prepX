@@ -1,0 +1,327 @@
+.dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dash-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dash-greeting {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.dash-sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+}
+
+.streak-fire {
+  font-size: 1.6rem;
+}
+
+.streak-badge small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.streak-badge strong {
+  color: #fbbf24;
+}
+
+.dash-card {
+  background: var(--card);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 14px;
+  padding: 18px;
+  transition: all 0.25s;
+}
+
+.dash-card:hover {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+}
+
+.dash-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.dash-big {
+  font-size: 2rem;
+  margin: 4px 0 10px;
+}
+
+.dash-title {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.dash-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bar.small {
+  height: 6px;
+  margin-top: 12px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #3b82f6);
+}
+
+.next-task-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.next-task-body h3 {
+  font-size: 1rem;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-head strong {
+  font-size: 1.1rem;
+}
+
+.mini-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(124, 58, 237, 0.5);
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.2);
+  flex-shrink: 0;
+}
+
+.dash-bottom {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.path-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.85rem;
+}
+
+.path-card.active {
+  border-color: #7c3aed;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.4);
+}
+
+.path-card.add-more {
+  border-style: dashed;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  counter-reset: task;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  counter-increment: task;
+}
+
+.task-list li span::before {
+  content: counter(task) ". ";
+}
+
+.task-list small {
+  color: var(--muted);
+}
+
+.view-all {
+  margin-top: 16px;
+  text-align: right;
+  color: #8b5cf6;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .dash-row,
+  .dash-bottom {
+    grid-template-columns: 1fr;
+  }
+  .progress-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .path-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---------- Real career paths ---------- */
+.path-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.path-info .bar.small {
+  margin-top: 8px;
+}
+
+a.path-card.add-more:hover {
+  border-color: #7c3aed;
+  color: var(--text);
+}
+/* ---------- Clickable path cards ---------- */
+a.path-card {
+  color: var(--text);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+a.path-card:hover {
+  border-color: #7c3aed;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.45);
+  transform: translateY(-2px);
+}
+/* ---------- Streak card ---------- */
+.streak-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.streak-stats {
+  display: flex;
+  gap: 28px;
+}
+
+.streak-stats h3 {
+  font-size: 1.3rem;
+  margin-top: 2px;
+}
+
+.streak-week {
+  display: flex;
+  gap: 10px;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.week-day small {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.week-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.week-dot.on {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.25);
+  color: #fbbf24;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+.streak-msg {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+/* ---------- Task links ---------- */
+.task-link {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.task-link:hover span {
+  color: #a78bfa;
+}
+
+a.view-all {
+  display: block;
+  text-decoration: none;
+}
