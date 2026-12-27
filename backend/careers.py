@@ -1,8 +1,10 @@
-from flask import Blueprint, request
+```python
+from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from datetime import datetime, timezone
 from db import db
 from streak import log_activity, remove_activity
+
 careers = Blueprint("careers", __name__)
 user_paths = db["user_paths"]
 user_paths.create_index([("user_id", 1), ("path_id", 1)], unique=True)
@@ -127,18 +129,19 @@ def catalog():
 def my_paths():
     user_id = get_jwt_identity()
     result = []
+
     for doc in user_paths.find({"user_id": user_id}).sort("added_at", 1):
         info = CATALOG_BY_ID.get(doc["path_id"])
         if not info:
             continue
+
         done = len(doc.get("completed", []))
-        result.append(
-            {
-                **info,
-                "modules_done": done,
-                "progress": round(done * 100 / info["total_modules"]),
-            }
-        )
+        result.append({
+            **info,
+            "modules_done": done,
+            "progress": round(done * 100 / info["total_modules"]),
+        })
+
     return {"paths": result}, 200
 
 
@@ -155,14 +158,13 @@ def add_path():
     if user_paths.find_one({"user_id": user_id, "path_id": path_id}):
         return {"message": "Path already added"}, 409
 
-    user_paths.insert_one(
-        {
-            "user_id": user_id,
-            "path_id": path_id,
-            "completed": [],
-            "added_at": datetime.now(timezone.utc),
-        }
-    )
+    user_paths.insert_one({
+        "user_id": user_id,
+        "path_id": path_id,
+        "completed": [],
+        "added_at": datetime.now(timezone.utc),
+    })
+
     return {"message": "Path added"}, 201
 
 
@@ -179,28 +181,34 @@ def remove_path(path_id):
 def get_roadmap(path_id):
     user_id = get_jwt_identity()
     info = CATALOG_BY_ID.get(path_id)
+
     if not info:
         return {"message": "Unknown career path"}, 404
 
     doc = user_paths.find_one({"user_id": user_id, "path_id": path_id})
+
     if not doc:
         return {"message": "Add this path first"}, 403
 
     completed = doc.get("completed", [])
     modules = []
+
     for i, title in enumerate(MODULES[path_id]):
         module_id = f"{path_id}-{i + 1}"
-        modules.append(
-            {"id": module_id, "title": title, "done": module_id in completed}
-        )
+        modules.append({
+            "id": module_id,
+            "title": title,
+            "done": module_id in completed,
+        })
 
     done = len(completed)
-    return {
+
+    return jsonify({
         "path": info,
         "modules": modules,
         "modules_done": done,
         "progress": round(done * 100 / info["total_modules"]),
-    }, 200
+    }), 200
 
 
 @careers.route("/roadmap/<path_id>/toggle", methods=["POST"])
@@ -210,19 +218,32 @@ def toggle_module(path_id):
     data = request.get_json() or {}
     module_id = data.get("module_id")
 
-    valid_ids = [f"{path_id}-{i + 1}" for i in range(len(MODULES.get(path_id, [])))]
+    valid_ids = [
+        f"{path_id}-{i + 1}"
+        for i in range(len(MODULES.get(path_id, [])))
+    ]
+
     if module_id not in valid_ids:
         return {"message": "Unknown module"}, 400
 
     doc = user_paths.find_one({"user_id": user_id, "path_id": path_id})
+
     if not doc:
         return {"message": "Add this path first"}, 403
 
     if module_id in doc.get("completed", []):
-        user_paths.update_one({"_id": doc["_id"]}, {"$pull": {"completed": module_id}})
+        user_paths.update_one(
+            {"_id": doc["_id"]},
+            {"$pull": {"completed": module_id}},
+        )
         remove_activity(user_id, module_id)
         return {"message": "Module unchecked", "done": False}, 200
 
-    user_paths.update_one({"_id": doc["_id"]}, {"$addToSet": {"completed": module_id}})
+    user_paths.update_one(
+        {"_id": doc["_id"]},
+        {"$addToSet": {"completed": module_id}},
+    )
     log_activity(user_id, module_id, "module")
+
     return {"message": "Module completed", "done": True}, 200
+```
