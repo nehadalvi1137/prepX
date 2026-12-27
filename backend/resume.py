@@ -11,7 +11,7 @@ resumes = db["resumes"]
 resumes.create_index("user_id", unique=True)
 
 TEMPLATES = ["classic", "modern", "minimal"]
-EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63})+$")
 
 # Limits keep one student from storing huge documents.
 MAX_EDUCATION = 5
