@@ -17,7 +17,7 @@ except PyMongoError as e:
     # Existing duplicate emails would block the index. Log it and keep running.
     print("Could not create unique email index:", type(e).__name__)
 
-EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63})+")
 
 
 @auth.route("/register", methods=["POST"])
@@ -34,7 +34,7 @@ def register():
     if len(name) < 2 or len(name) > 50:
         return {"message": "Name must be between 2 and 50 characters"}, 400
 
-    if not EMAIL_PATTERN.match(email) or len(email) > 120:
+    if len(email) > 120 or not EMAIL_PATTERN.fullmatch(email):
         return {"message": "Please enter a valid email address"}, 400
 
     problem = password_problem(password)
